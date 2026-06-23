@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navoma Static Design Preview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Toggle Button -->
+  <button id="toggle-btn" class="toggle-btn" onclick="toggleView()" title="Toggle View (Spacebar / 1 / 2)">
+    <svg class="toggle-icon" viewBox="0 0 24 24">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+    Menu View
+  </button>
+
+  <!-- Mockup Preview Container -->
+  <div class="preview-container">
+    <img src="Navoma Landing Page.jpg" id="landing-img" class="mockup-img active" alt="Navoma Landing Page">
+    <img src="Menu.jpg" id="menu-img" class="mockup-img" alt="Menu View">
+  </div>
+
+  <script>
+    let currentView = 'landing';
+    const landingImg = document.getElementById('landing-img');
+    const menuImg = document.getElementById('menu-img');
+    const toggleBtn = document.getElementById('toggle-btn');
+
+    const menuIcon = `
+      <svg class="toggle-icon" viewBox="0 0 24 24">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      Menu View
+    `;
+
+    const homeIcon = `
+      <svg class="toggle-icon" viewBox="0 0 24 24">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      Home Page View
+    `;
+
+    function toggleView() {
+      if (currentView === 'landing') {
+        currentView = 'menu';
+        landingImg.classList.remove('active');
+        menuImg.classList.add('active');
+        toggleBtn.innerHTML = homeIcon;
+      } else {
+        currentView = 'landing';
+        menuImg.classList.remove('active');
+        landingImg.classList.add('active');
+        toggleBtn.innerHTML = menuIcon;
+      }
+      // Instant snap to top of page
+      window.scrollTo(0, 0);
+    }
+
+    // Keyboard shortcuts for convenience
+    window.addEventListener('keydown', (e) => {
+      const key = e.key.toLowerCase();
+      if (key === '1' && currentView !== 'landing') {
+        toggleView();
+      } else if (key === '2' && currentView !== 'menu') {
+        toggleView();
+      } else if (key === ' ' || key === 'm') {
+        e.preventDefault();
+        toggleView();
+      }
+    });
+  </script>
+
+</body>
+</html>
